@@ -2,9 +2,9 @@
 
 _Canonical status for Little Worlds. Update after every meaningful change._
 
-**Last updated:** 2026-10-31
-**Current phase:** Milestone 2 — Accounts and persistence — **code complete; database applied to the Supabase
-project; waiting for the owner to set Vercel variables and auth redirect URLs** (see `docs/SETUP.md` §2–3)
+**Last updated:** 2026-12-11
+**Current phase:** Milestone 2 — Accounts and persistence — **live on `littleworlds.sgj.luxe`** (PR #1 merged
+2026-12-11; owner sign-up verified in the database). Milestone 3 not started — awaiting provider/budget decisions.
 **Milestone 1** was reviewed and approved by the owner ("a great start") and is deployed on Vercel.
 
 ## Status
@@ -19,14 +19,16 @@ project; waiting for the owner to set Vercel variables and auth redirect URLs** 
 | Parent accounts | ✅ Email + password, password reset, optional Google/Apple, child onboarding, sign-out, data export |
 | Persistence | ✅ Supabase repositories for stories, scenes, listening progress, family limits, child profile |
 | Supabase schema | ✅ `0001_initial_schema` + `0002_hardening` applied to the project (2026-10-31); security advisor clean |
+| Production | ✅ Live mode on `littleworlds.sgj.luxe` since 2026-12-11; first real account, family, child profile and story verified |
 | Live AI / audio / voice | ⛔ Not started (Milestones 3–4) |
 
 ## Environment
 
 | Item | Value |
 | --- | --- |
-| Hosting | Vercel, project `little-worlds` (team "sgj-92's projects") |
-| Supabase project | `mdswuatymersiwhvuqze` (Europe). Recommended settings: Data API on, auto-expose off, automatic RLS on |
+| Hosting | Vercel, project `little-worlds` (team "sgj-92's projects"); production domain `littleworlds.sgj.luxe`, deploys from `main` |
+| Auth URLs | Site URL `https://littleworlds.sgj.luxe`; redirects for that domain, `https://little-worlds-*-sgj-92.vercel.app/**` and `http://localhost:5173/**` |
+| Supabase project | `mdswuatymersiwhvuqze` (Europe), free plan — **pauses after ~7 days idle** (paused once, restored 2026-12-11 with no data loss). Recommended settings: Data API on, auto-expose off, automatic RLS on |
 | Public config | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, optional `VITE_AUTH_PROVIDERS` |
 | Secrets | None in the repo or client. Service-role key will live in Vercel only (Milestone 3) |
 | Agent access | "Supabase - Little Worlds" MCP connector (scoped to this project; no account/branching features). The dev container itself cannot reach `*.supabase.co` |
@@ -90,14 +92,16 @@ project; waiting for the owner to set Vercel variables and auth redirect URLs** 
   story + scenes write all issued the expected requests
 - Real project: migrations applied; tables have RLS; `anon` has no table access; security advisor
   clean after `0002_hardening`. A live two-family RLS check awaits the owner's approval in the connector.
+- Production (2026-12-11): owner signed up on `littleworlds.sgj.luxe`; email confirmed; `families` row created
+  by trigger; one `child_profiles` row; one story with 4 scenes saved.
 
 ## Next actions
 
-1. **Owner:** set Vercel variables and auth redirect URLs (`docs/SETUP.md` §2–3), then sign up.
-   (Database is already applied via the connector.)
-2. Verify on the real project: sign-up email, onboarding, story saved, progress across devices.
-3. Optional: configure Google (and Apple) sign-in (`docs/SETUP.md` §4).
-4. Milestone 3: server-side generation pipeline, AI providers, moderation, server-enforced limits.
+1. ~~Owner: set Vercel variables and auth redirect URLs, then sign up~~ ✅ 2026-12-11.
+2. Owner: check listening progress follows the account across devices (sign in on a second device).
+3. Optional: custom SMTP sender (Supabase's default mailer is rate-limited) and Google/Apple sign-in (`docs/SETUP.md` §4).
+4. Milestone 3 (needs owner decisions first): server-side generation pipeline, AI providers, moderation,
+   server-enforced limits, delete-account function, removal of temporary template-write policies.
 
 ## Decisions needed from the project owner
 
